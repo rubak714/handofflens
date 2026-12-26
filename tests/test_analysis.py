@@ -89,3 +89,18 @@ def test_sent_back_marks_the_handoff_that_did_not_stick():
         )
     )
     assert steps["sent_back"].tolist() == [False, True, False, False, False]
+
+
+def test_waiting_for_the_requester_is_not_a_slow_pickup():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "waiting"),
+            ("A", "09 10:00", "Network", "done"),
+        )
+    )
+    assert steps["handoff"].sum() == 1
+    assert steps["pickup"].sum() == 0
+    parts = analysis.where_time_goes(steps)
+    assert parts["Waiting for the requester or a supplier"] == 48
+    assert parts["With a team, after the first look"] == 1

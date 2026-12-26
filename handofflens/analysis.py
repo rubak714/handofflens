@@ -169,15 +169,18 @@ def pickups(steps: pd.DataFrame, by: list[str]) -> pd.DataFrame:
         waits.assign(
             over=(waits["work_hours"] - TARGET_HOURS).clip(lower=0),
             on_time=waits["work_hours"] <= TARGET_HOURS,
+            stuck=waits["work_hours"] > STUCK_HOURS,
         )
         .groupby(by)
         .agg(
             handoffs=("handoff", "size"),
             returned=("returned", "mean"),
+            sent_back=("sent_back", "mean"),
             median_hours=("work_hours", "median"),
             on_time=("on_time", "mean"),
             work_hours=("work_hours", "sum"),
             hours_over_target=("over", "sum"),
+            stuck=("stuck", "sum"),
         )
         .sort_values("hours_over_target", ascending=False)
         .reset_index()

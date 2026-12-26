@@ -131,3 +131,23 @@ def test_by_wait_shares_add_up():
     table = analysis.by_wait(steps).set_index("wait")
     assert table.loc["up to 1 hour", "share_of_handoffs"] == 0.5
     assert table.loc["2 to 5 days", "share_of_waiting"] == pytest.approx(29.5 / 30)
+
+
+def test_pickups_per_team():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "open"),
+            ("A", "07 12:00", "Network", "done"),
+            ("B", "07 09:00", "Desk", "open"),
+            ("B", "07 10:00", "Network", "open"),
+            ("B", "10 10:00", "Desk", "done"),
+        )
+    )
+    network = analysis.pickups(steps, ["team"]).set_index("team").loc["Network"]
+    assert network["handoffs"] == 2
+    assert network["on_time"] == 0.5
+    assert network["work_hours"] == 32
+    assert network["hours_over_target"] == 26
+    assert network["stuck"] == 1
+    assert network["sent_back"] == 0.5

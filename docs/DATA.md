@@ -5,7 +5,7 @@
 Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It comes from the ticket system of an
 IT company. Its authors made people, teams and places anonymous.
 
-**What was changed:** six of 36 columns are kept, eight states became three, and 274 cases opened after
+**What was changed:** 36 columns became six, eight states became three, and 274 cases opened after
 May 2016 were left out. `python -m handofflens.prepare incident_event_log.csv` does this again.
 
 | Column | Meaning |

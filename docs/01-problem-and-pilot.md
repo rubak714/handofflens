@@ -5,8 +5,8 @@ version of the problem, in my own words: _open, see [my contribution](03-my-cont
 
 ## The situation
 
-A company solves 1,900 IT incidents a week with 78 teams. Most are done within hours. But 38 of 100 cases
-have to move to another team, and there the clock behaves differently: a case that never moves is typically
+A company solves 1,900 IT incidents a week with 74 teams. Most are done within hours. But 38 of 100 cases
+move to another team, and there the clock behaves differently: a case that never moves is typically
 closed after 36 minutes, a case that moves is open for 3.3 days.
 
 **The person with the problem** is a COO who hears "we are all busy" from every team, and still sees cases

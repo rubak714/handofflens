@@ -48,3 +48,15 @@ with st.container(border=True, key="card-waits"):
     waits = analysis.by_wait(steps)
     st.altair_chart(charts.wait_bars(waits), width="stretch")
     table(waits)
+
+left, right = st.columns(2, gap="medium")
+with left, st.container(border=True, key="card-handoffs"):
+    section(
+        "sync_alt",
+        "blue",
+        "More handoffs, longer open",
+        "Median calendar days. Hard cases also move more, so this alone proves no cause",
+    )
+    handoffs = analysis.by_handoffs(analysis.case_table(steps))
+    st.altair_chart(charts.handoff_bars(handoffs), width="stretch")
+    table(handoffs)

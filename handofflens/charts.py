@@ -50,3 +50,20 @@ def wait_bars(table: pd.DataFrame) -> alt.Chart:
         text=alt.Text("part:Q", format=".0%")
     )
     return _style((bars + labels).properties(height=300))
+
+
+def handoff_bars(table: pd.DataFrame) -> alt.Chart:
+    base = alt.Chart(table.assign(days=table["median_hours"] / 24)).encode(
+        x=alt.X("handoffs:N", title="Handoffs in one case", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("days:Q", title="Typical open time in days"),
+        tooltip=[
+            "handoffs",
+            alt.Tooltip("cases:Q", format=","),
+            alt.Tooltip("median_hours:Q", format=",.1f", title="median hours open"),
+        ],
+    )
+    bars = base.mark_bar(size=24, cornerRadiusEnd=4, color=BLUE)
+    labels = base.mark_text(dy=-8, color=INK, fontSize=12).encode(
+        text=alt.Text("days:Q", format=".1f")
+    )
+    return _style((bars + labels).properties(height=280))

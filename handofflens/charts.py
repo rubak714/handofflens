@@ -149,8 +149,13 @@ def route_heatmap(grid: pd.DataFrame, fewest: int = 20) -> alt.Chart:
 
 
 def week_line(weeks: pd.DataFrame, average: float) -> alt.Chart:
+    mondays = [day.isoformat() for day in weeks["week"].iloc[::3]]
     base = alt.Chart(weeks).encode(
-        x=alt.X("week:T", title="Week starting on", axis=alt.Axis(format="%-d %b", grid=False)),
+        x=alt.X(
+            "week:T",
+            title="Week starting on",
+            axis=alt.Axis(format="%-d %b", grid=False, values=mondays),
+        ),
         y=alt.Y(
             "on_time:Q",
             title="Picked up on time",

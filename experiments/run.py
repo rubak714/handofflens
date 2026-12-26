@@ -28,13 +28,16 @@ def routing(steps) -> str:
 
 def hard_cases(steps) -> str:
     r = analysis.like_for_like(analysis.case_table(steps))
-    days = "{:.1f} days".format
+
+    def days(hours: float) -> str:
+        return f"{hours / 24:.1f} days" if hours >= 24 else f"{hours:.1f} hours"
+
     rows = [
-        ["All cases", days(r["raw_without"] / 24), days(r["raw_with"] / 24)],
+        ["All cases", days(r["raw_without"]), days(r["raw_with"])],
         [
             "Same type and same priority",
-            days(r["matched_without"] / 24),
-            days(r["matched_with"] / 24),
+            days(r["matched_without"]),
+            days(r["matched_with"]),
         ],
     ]
     note = f"\n\nSlower with a handoff in {r['groups_slower']} of {r['groups']} comparable groups."
@@ -51,7 +54,34 @@ def reminders(steps) -> str:
     return table(["Remind after", "Reminders per week", "Waiting that comes later"], rows)
 
 
-EXPERIMENTS = {"routing": routing, "hard-cases": hard_cases, "reminders": reminders}
+def slow_teams(steps) -> str:
+    """Pick the slowest teams as a pilot would, then look at them later. Nothing was changed."""
+    before = analysis.pickups(steps[steps["time"] < "2016-04-18"], ["team"]).set_index("team")
+    later = steps[steps["time"].between("2016-04-18", "2016-05-30", inclusive="left")]
+    after = analysis.pickups(later, ["team"]).set_index("team")
+    known = before[(before["handoffs"] >= 100) & (after["handoffs"].reindex(before.index) >= 50)]
+    slowest = known.nsmallest(5, "on_time")
+    rows = [
+        [team, f"{row['on_time']:.0%}", f"{after.loc[team, 'on_time']:.0%}"]
+        for team, row in slowest.iterrows()
+    ]
+    others = known.index.difference(slowest.index)
+    for name, teams in (("**These five**", slowest.index), ("**The other teams**", others)):
+        shares = [
+            (t.loc[teams, "on_time"] * t.loc[teams, "handoffs"]).sum()
+            / t.loc[teams, "handoffs"].sum()
+            for t in (before, after)
+        ]
+        rows.append([name, *(f"**{share:.0%}**" for share in shares)])
+    return table(["Picked up on time", "Weeks 1 to 7", "Weeks 8 to 13"], rows)
+
+
+EXPERIMENTS = {
+    "routing": routing,
+    "hard-cases": hard_cases,
+    "reminders": reminders,
+    "slow-teams": slow_teams,
+}
 
 
 def main() -> None:

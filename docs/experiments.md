@@ -18,9 +18,8 @@ directly. It sounds like the obvious fix.
 | 80% | 2,484 | 1 | 0 |
 <!-- routing:end -->
 
-**The answer: not worth it.** Most types either already start with the right team, or have no usual
-team at all. The rule would touch a few dozen cases a week, and about one in four of its changes would
-move a case away from the team that solved it. I do not recommend it.
+**The answer: not worth it.** The rule repairs fewer than 5 of 100 cases that changed teams, and about one
+in four of its changes takes a case away from the team that solved it. I do not recommend it.
 
 ## 🧗 Are handoffs slow, or are hard cases handed over?
 
@@ -33,15 +32,16 @@ both sides.
 <!-- hard-cases:start -->
 | Typical open time | No handoff | With a handoff |
 |---|---:|---:|
-| All cases | 0.0 days | 3.3 days |
-| Same type and same priority | 0.7 days | 4.5 days |
+| All cases | 0.6 hours | 3.3 days |
+| Same type and same priority | 17.9 hours | 4.5 days |
 
 Slower with a handoff in 87 of 98 comparable groups.
 <!-- hard-cases:end -->
 
-**The answer: both.** A part of the gap comes from harder cases, but most of it stays. It is still no
-proof of a cause, because two cases of the same type can differ in ways the log does not show. That is
-why the recommendation is a pilot and not a roll-out.
+**The answer: the gap stays.** Types that get handed over do take longer even without a handoff, so hard
+cases play a part. But inside the same type and priority, the gap is still there. This is no proof of a
+cause, because two cases of the same type can differ in ways the log does not show. That is why the
+recommendation is a pilot and not a roll-out.
 
 ## ⏰ When should a reminder come?
 
@@ -60,5 +60,29 @@ the most a reminder could save, if everybody acted at once. In real life it will
 <!-- reminders:end -->
 
 **The answer: after 20 working hours.** That is about two reminders per team and week, and most of the
-waiting still lies ahead. Reminding after 10 hours sends many more messages for little extra, and
-messages that come too often are ignored.
+waiting still lies ahead. Reminding after 10 hours would send two thirds more messages, and my guess is
+that messages which come too often get ignored.
+
+## 🎰 Could a useless pilot look like a success?
+
+**The doubt.** Pilots usually start with the slowest teams. What happens to such teams if nobody does
+anything?
+
+**The test.** Choose the five slowest teams from the first seven weeks, then look at the next six.
+This project changed nothing at this company, and the log mentions no pilot.
+
+<!-- slow-teams:start -->
+| Picked up on time | Weeks 1 to 7 | Weeks 8 to 13 |
+|---|---:|---:|
+| Group 72 | 18% | 69% |
+| Group 9 | 25% | 15% |
+| Group 10 | 27% | 65% |
+| Group 76 | 30% | 49% |
+| Group 25 | 36% | 48% |
+| **These five** | **30%** | **55%** |
+| **The other teams** | **66%** | **66%** |
+<!-- slow-teams:end -->
+
+**The answer: yes, easily.** The five slowest teams went from 30% to 55% without any pilot. Whoever
+had started one in week 8 would have celebrated. A team is often chosen in its worst weeks, and
+afterwards it returns to normal. So every pilot needs a comparison group.

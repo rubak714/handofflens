@@ -15,3 +15,17 @@ def test_the_tiles_show_the_whole_log():
     tiles = {tile.label: tile.value for tile in open_page().metric}
     assert tiles["Handoffs between teams"] == "18,856"
     assert tiles["Picked up in 4 hours"] == "62%"
+
+
+def test_the_filter_changes_the_numbers():
+    page = open_page()
+    page.button_group[0].set_value(["1 - Critical"]).run()
+    assert not page.exception
+    assert page.metric[0].value != "18,856"
+
+
+def test_no_priority_shows_a_hint_instead_of_an_error():
+    page = open_page()
+    page.button_group[0].set_value([]).run()
+    assert not page.exception
+    assert "at least one priority" in page.info[0].value

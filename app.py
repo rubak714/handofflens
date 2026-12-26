@@ -46,6 +46,13 @@ steps = all_steps(LOG)
 
 st.title("Where work waits between teams")
 
+priorities = sorted(steps["priority"].unique())
+picked = st.pills("Priority", priorities, selection_mode="multi", default=priorities)
+steps = steps[steps["priority"].isin(picked)]
+if steps.empty:
+    st.info("Pick at least one priority to see the charts.")
+    st.stop()
+
 numbers = analysis.headline(steps)
 low, high = (analysis.cost(steps, c)["total"] for c in (analysis.LOW, analysis.HIGH))
 tiles = [

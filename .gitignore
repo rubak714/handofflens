@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# The original UCI file is large and can be downloaded again.
+data/raw/

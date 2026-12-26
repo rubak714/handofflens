@@ -47,7 +47,7 @@ def wait_bars(table: pd.DataFrame) -> alt.Chart:
         y=alt.Y("part:Q", title=None, axis=alt.Axis(format="%", tickCount=5)),
         tooltip=["wait", "share", alt.Tooltip("part:Q", format=".1%", title="part")],
     )
-    bars = base.mark_bar(size=22, cornerRadiusEnd=4).encode(
+    bars = base.mark_bar(size=19, cornerRadiusEnd=4).encode(
         color=alt.Color(
             "share:N",
             scale=alt.Scale(domain=list(names.values()), range=[BLUE, ORANGE]),

@@ -11,7 +11,7 @@ import pandas as pd
 from experiments.report import table, write_block
 from handofflens import analysis
 
-PAGE = Path("docs/experiments.md")
+PAGE = Path("docs/05-evaluation.md")
 
 
 def routing(steps) -> str:

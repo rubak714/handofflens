@@ -1,7 +1,10 @@
-# 🧪 Experiments
+# 🧪 Evaluation
 
 Every recommendation in this project was put on trial first. Some did not survive.
 The tables are written by scripts: `python -m experiments.run`
+
+**The sample:** 24,644 real incidents with 18,856 handoffs, opened between 29 February and 31 May 2016.
+Where a rule is learned, it is learned from earlier cases and tested on later ones.
 
 ## 🤖 Would automatic routing help?
 

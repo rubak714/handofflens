@@ -104,3 +104,16 @@ def test_waiting_for_the_requester_is_not_a_slow_pickup():
     parts = analysis.where_time_goes(steps)
     assert parts["Waiting for the requester or a supplier"] == 48
     assert parts["With a team, after the first look"] == 1
+
+
+def test_events_after_the_date_are_ignored():
+    log = make_log(
+        ("A", "07 09:00", "Desk", "open"),
+        ("A", "07 10:00", "Network", "open"),
+        ("A", "11 10:00", "Desk", "done"),
+    )
+    steps = analysis.add_steps(log, as_of=pd.Timestamp("2016-03-08 10:00"))
+    assert len(steps) == 2
+    assert not steps.loc[1, "seen_again"]
+    assert steps.loc[1, "work_hours"] == 10
+    assert not steps.loc[1, "sent_back"]

@@ -64,3 +64,15 @@ def test_a_missing_team_is_no_handoff():
     )
     assert not steps["handoff"].any()
     assert not steps["returned"].any()
+
+
+def test_a_case_returns_when_the_team_had_it_before():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "open"),
+            ("A", "07 11:00", "Server", "open"),
+            ("A", "07 12:00", "Desk", "done"),
+        )
+    )
+    assert steps["returned"].tolist() == [False, False, False, True]

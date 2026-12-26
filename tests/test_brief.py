@@ -1,0 +1,40 @@
+import pandas as pd
+import pytest
+
+from handofflens import brief
+from tests.test_analysis import make_log
+
+LOG = make_log(
+    ("A", "07 09:00", "Desk", "open"),
+    ("A", "07 10:00", "Network", "open"),  # picked up after 2 hours
+    ("A", "07 12:00", "Desk", "open"),  # returned, picked up on Thursday
+    ("A", "10 12:00", "Desk", "done"),
+    ("B", "08 09:00", "Desk", "open"),
+    ("B", "08 10:00", "Server", "open"),  # nobody looks at it for two weeks
+    ("B", "22 10:00", "Server", "done"),
+    ("C", "11 17:00", "Desk", "open"),
+    ("C", "11 17:30", "Network", "open"),  # Friday evening, not decided yet
+    ("C", "14 09:00", "Network", "done"),
+)
+
+
+def test_a_week_starts_on_monday():
+    start, end = brief.week_bounds("2016-W10")
+    assert start == pd.Timestamp("2016-03-07")
+    assert end == pd.Timestamp("2016-03-14")
+    assert brief.week_name(start) == "2016-W10"
+
+
+def test_the_numbers_of_a_week_by_hand():
+    numbers = brief.week_numbers(LOG, "2016-W10")
+    assert numbers["new"] == 3
+    assert numbers["handoffs"] == 4
+    assert numbers["on_time"] == pytest.approx(1 / 3)  # A yes, A no, B no, C not decided
+    assert numbers["returned"] == 0.25
+    assert numbers["stuck"] == 1
+
+
+def test_later_events_do_not_change_an_old_week():
+    end = brief.week_bounds("2016-W10")[1]
+    known_then = LOG[LOG["time"] < end]
+    assert brief.week_numbers(LOG, "2016-W10") == brief.week_numbers(known_then, "2016-W10")

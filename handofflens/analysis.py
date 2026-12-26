@@ -269,3 +269,16 @@ def headline(steps: pd.DataFrame) -> dict:
         "returned": steps.loc[steps["handoff"], "returned"].mean(),
         "stuck": int((waits["work_hours"] > STUCK_HOURS).sum()),
     }
+
+
+def by_week(steps: pd.DataFrame) -> pd.DataFrame:
+    """Weeks with fewer than 500 handoffs are only the tail of the log, so they are left out."""
+    waits = steps[steps["pickup"]]
+    monday = waits["time"].dt.to_period("W").dt.start_time
+    table = (
+        waits.assign(on_time=waits["work_hours"] <= TARGET_HOURS)
+        .groupby(monday.rename("week"))
+        .agg(handoffs=("on_time", "size"), on_time=("on_time", "mean"))
+        .reset_index()
+    )
+    return table[table["handoffs"] >= 500]

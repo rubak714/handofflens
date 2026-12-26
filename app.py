@@ -68,7 +68,8 @@ for i, (column, (label, value, note)) in enumerate(zip(st.columns(6), tiles, str
     with column, st.container(key=f"tile{i}"):
         st.metric(label, value, help=note)
 
-with st.container(border=True, key="card-waits"):
+left, right = st.columns([3, 2], gap="medium")
+with left, st.container(border=True, key="card-waits"):
     section(
         "hourglass_bottom",
         "orange",
@@ -78,6 +79,17 @@ with st.container(border=True, key="card-waits"):
     waits = analysis.by_wait(steps)
     st.altair_chart(charts.wait_bars(waits), width="stretch")
     table(waits)
+
+with right, st.container(border=True, key="card-weeks"):
+    section(
+        "trending_flat",
+        "green",
+        "Nothing gets better on its own",
+        f"Picked up within {analysis.TARGET_HOURS} working hours. The dashed line is the average",
+    )
+    weeks = analysis.by_week(steps)
+    st.altair_chart(charts.week_line(weeks, numbers["on_time"]), width="stretch")
+    table(weeks)
 
 left, right = st.columns(2, gap="medium")
 with left, st.container(border=True, key="card-handoffs"):

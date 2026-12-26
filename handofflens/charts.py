@@ -146,3 +146,28 @@ def route_heatmap(grid: pd.DataFrame, fewest: int = 20) -> alt.Chart:
         color=alt.condition("datum.sent_back > 0.45", alt.value("white"), alt.value(INK)),
     )
     return _style((cells + labels).properties(height=340))
+
+
+def week_line(weeks: pd.DataFrame, average: float) -> alt.Chart:
+    base = alt.Chart(weeks).encode(
+        x=alt.X("week:T", title="Week starting on", axis=alt.Axis(format="%-d %b", grid=False)),
+        y=alt.Y(
+            "on_time:Q",
+            title="Picked up on time",
+            scale=alt.Scale(domain=[0, 1]),
+            axis=alt.Axis(format="%", tickCount=5),
+        ),
+        tooltip=[
+            alt.Tooltip("week:T", format="%-d %B %Y"),
+            alt.Tooltip("handoffs:Q", format=","),
+            alt.Tooltip("on_time:Q", format=".1%", title="on time"),
+        ],
+    )
+    area = base.mark_area(color=GREEN, opacity=0.1)
+    line = base.mark_line(color=GREEN, strokeWidth=2)
+    points = base.mark_point(color=GREEN, size=70, filled=True, stroke="white", strokeWidth=2)
+    points = points.encode(opacity=alt.value(1))
+    rule = alt.Chart(pd.DataFrame({"average": [average]})).mark_rule(
+        color=MUTED, strokeDash=[6, 4], strokeWidth=1.5
+    )
+    return _style((area + rule.encode(y="average:Q") + line + points).properties(height=300))

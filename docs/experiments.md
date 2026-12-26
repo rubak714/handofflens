@@ -42,3 +42,23 @@ Slower with a handoff in 87 of 98 comparable groups.
 **The answer: both.** A part of the gap comes from harder cases, but most of it stays. It is still no
 proof of a cause, because two cases of the same type can differ in ways the log does not show. That is
 why the recommendation is a pilot and not a roll-out.
+
+## ⏰ When should a reminder come?
+
+**The idea.** Tell the team when nobody has touched a case for some time after a handoff.
+
+**The test.** Count the reminders over 13 weeks, and the waiting that happened after each one. This is
+the most a reminder could save, if everybody acted at once. In real life it will be less.
+
+<!-- reminders:start -->
+| Remind after | Reminders per week | Waiting that comes later |
+|---|---:|---:|
+| 10 hours | 243 | 73% |
+| 20 hours | 148 | 62% |
+| 30 hours | 106 | 55% |
+| 50 hours | 63 | 45% |
+<!-- reminders:end -->
+
+**The answer: after 20 working hours.** That is about two reminders per team and week, and most of the
+waiting still lies ahead. Reminding after 10 hours sends many more messages for little extra, and
+messages that come too often are ignored.

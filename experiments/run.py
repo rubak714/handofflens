@@ -41,7 +41,17 @@ def hard_cases(steps) -> str:
     return table(["Typical open time", "No handoff", "With a handoff"], rows) + note
 
 
-EXPERIMENTS = {"routing": routing, "hard-cases": hard_cases}
+def reminders(steps) -> str:
+    in_range = steps[steps["time"] < "2016-05-30"]
+    result = analysis.alert_test(in_range, weeks=13)
+    rows = [
+        [f"{r.limit:.0f} hours", f"{r.alerts_per_week:.0f}", f"{r.waiting_after_alert:.0%}"]
+        for r in result.itertuples()
+    ]
+    return table(["Remind after", "Reminders per week", "Waiting that comes later"], rows)
+
+
+EXPERIMENTS = {"routing": routing, "hard-cases": hard_cases, "reminders": reminders}
 
 
 def main() -> None:

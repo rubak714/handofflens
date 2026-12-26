@@ -151,3 +151,23 @@ def test_pickups_per_team():
     assert network["hours_over_target"] == 26
     assert network["stuck"] == 1
     assert network["sent_back"] == 0.5
+
+
+def test_cost_by_hand():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "open"),
+            ("A", "07 14:00", "Network", "done"),
+            ("B", "07 09:00", "Desk", "open"),
+            ("B", "07 10:00", "Network", "open"),
+            ("B", "18 10:00", "Network", "done"),
+        )
+    )
+    costs = analysis.Costs(
+        handling_minutes=30, handling_rate=60, lost_share=0.1, requester_rate=40, longest_wait=20
+    )
+    result = analysis.cost(steps, costs)
+    assert result["handling"] == 60  # two handoffs, half an hour each
+    assert result["waiting"] == pytest.approx(96)  # 4 + 20 hours, not 4 + 90
+    assert result["total"] == pytest.approx(156)

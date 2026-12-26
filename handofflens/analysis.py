@@ -26,6 +26,7 @@ class Costs:
     handling_rate: float = 58.5  # euros per hour, IT sector, Germany 2025 (Destatis)
     lost_share: float = 0.05  # part of a requester's working hour lost while they wait
     requester_rate: float = 45.0  # euros per hour, all sectors, Germany 2025 (Destatis)
+    longest_wait: float = 20  # after two working days, people have found another way
 
 
 LOW = Costs(handling_minutes=5, lost_share=0.02)
@@ -189,7 +190,7 @@ def pickups(steps: pd.DataFrame, by: list[str]) -> pd.DataFrame:
 
 def cost(steps: pd.DataFrame, costs: Costs = BASE) -> dict:
     handling = steps["handoff"].sum() * costs.handling_minutes / 60 * costs.handling_rate
-    waited = steps.loc[steps["pickup"], "work_hours"].sum()
+    waited = steps.loc[steps["pickup"], "work_hours"].clip(upper=costs.longest_wait).sum()
     waiting = waited * costs.lost_share * costs.requester_rate
     return {"handling": handling, "waiting": waiting, "total": handling + waiting}
 

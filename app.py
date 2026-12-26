@@ -82,10 +82,10 @@ with left, st.container(border=True, key="card-waits"):
 
 with right, st.container(border=True, key="card-weeks"):
     section(
-        "trending_flat",
+        "calendar_month",
         "green",
-        "Nothing gets better on its own",
-        f"Picked up within {analysis.TARGET_HOURS} working hours. The dashed line is the average",
+        "Picked up on time, week by week",
+        f"Within {analysis.TARGET_HOURS} working hours. The dashed line is the average",
     )
     weeks = analysis.by_week(steps)
     st.altair_chart(charts.week_line(weeks, numbers["on_time"]), width="stretch")

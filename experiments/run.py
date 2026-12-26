@@ -11,6 +11,7 @@ import pandas as pd
 from experiments.report import table, write_block
 from handofflens import analysis
 
+README = Path("README.md")
 PAGE = Path("docs/05-evaluation.md")
 
 
@@ -107,6 +108,26 @@ def luck(steps) -> str:
     return table(["", "Result"], rows)
 
 
+def results(steps) -> str:
+    """The numbers in the README."""
+    n = analysis.headline(steps)
+    waits = analysis.by_wait(steps).set_index("wait").loc["over 1 week"]
+    low, high = (analysis.cost(steps, c)["total"] for c in (analysis.LOW, analysis.HIGH))
+    sent_back = steps["sent_back"].sum()
+    rows = [
+        ["Handoffs between teams", f"{n['handoffs']:,} in {steps['case'].nunique():,} cases"],
+        ["Picked up within 4 working hours", f"{n['on_time']:.0%}"],
+        [
+            "**Handoffs left alone for over a working week**",
+            f"**{waits['share_of_handoffs']:.0%} of handoffs, "
+            f"{waits['share_of_waiting']:.0%} of all waiting**",
+        ],
+        ["Sent straight back to the sender", f"{sent_back:,} ({sent_back / n['handoffs']:.0%})"],
+        ["Assumed cost, not measured", f"€{low / 1000:,.0f}k to €{high / 1000:,.0f}k"],
+    ]
+    return table(["Question", "Result"], rows)
+
+
 EXPERIMENTS = {
     "routing": routing,
     "hard-cases": hard_cases,
@@ -120,6 +141,7 @@ def main() -> None:
     steps = analysis.add_steps(analysis.load())
     for name, experiment in EXPERIMENTS.items():
         write_block(PAGE, name, experiment(steps))
+    write_block(README, "results", results(steps))
 
 
 if __name__ == "__main__":

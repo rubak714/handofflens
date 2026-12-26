@@ -228,3 +228,21 @@ def routing_test(cases: pd.DataFrame, split: str, min_share=0.7, min_cases=20) -
         "fixed": int((rerouted["usual"] == rerouted["last_team"]).sum()),
         "broken": int((rerouted["first_team"] == rerouted["last_team"]).sum()),
     }
+
+
+def alert_test(steps: pd.DataFrame, weeks: int, limits=(10, 20, 30, 50)) -> pd.DataFrame:
+    """What if somebody were told about every handoff that sat for this long?
+
+    The hours after the alert are the most it could save, if every alert worked at once.
+    """
+    waits = steps.loc[steps["pickup"], "work_hours"]
+    rows = [
+        {
+            "limit": limit,
+            "alerts": int((waits > limit).sum()),
+            "alerts_per_week": (waits > limit).sum() / weeks,
+            "waiting_after_alert": (waits - limit).clip(lower=0).sum() / waits.sum(),
+        }
+        for limit in limits
+    ]
+    return pd.DataFrame(rows)

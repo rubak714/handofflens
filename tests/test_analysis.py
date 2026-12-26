@@ -231,3 +231,19 @@ def test_like_for_like_compares_inside_one_type():
     assert result["groups"] == 1  # the easy type never moved, so it proves nothing
     assert result["matched_without"] == 1
     assert result["matched_with"] == 6
+
+
+def test_alerts_by_hand():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "open"),
+            ("A", "07 14:00", "Network", "done"),
+            ("B", "07 09:00", "Desk", "open"),
+            ("B", "07 10:00", "Network", "open"),
+            ("B", "11 10:00", "Network", "done"),
+        )
+    )
+    alert = analysis.alert_test(steps, weeks=1, limits=(20,)).iloc[0]
+    assert alert["alerts"] == 1
+    assert alert["waiting_after_alert"] == pytest.approx(20 / 44)

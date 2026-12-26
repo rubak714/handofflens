@@ -23,13 +23,12 @@ def week_numbers(log: pd.DataFrame, week: str) -> dict:
     # A handoff from Friday evening that nobody has seen yet is neither on time nor late.
     decided = waits[waits["seen_again"] | (waits["work_hours"] > TARGET_HOURS)]
     first = steps.groupby("case")["time"].transform("first") == steps["time"]
-    stuck = steps[steps["pickup"] & ~steps["seen_again"] & (steps["work_hours"] > STUCK_HOURS)]
     return {
         "new": this_week.loc[first[this_week.index], "case"].nunique(),
         "handoffs": int(this_week["handoff"].sum()),
         "on_time": (decided["work_hours"] <= TARGET_HOURS).mean(),
         "returned": this_week.loc[this_week["handoff"], "returned"].mean(),
-        "stuck": len(stuck),
+        "stuck": len(stuck_cases(log, week)),
     }
 
 
@@ -39,3 +38,11 @@ def verdict(value: float, before: list[float], more_is_better: bool) -> str:
         return "➖ normal"
     better = (value > max(before)) == more_is_better
     return "✅ better" if better else "⚠️ worse"
+
+
+def stuck_cases(log: pd.DataFrame, week: str) -> pd.DataFrame:
+    """Handoffs nobody has touched for two working days, longest first."""
+    steps = add_steps(log, as_of=week_bounds(week)[1])
+    stuck = steps[steps["pickup"] & ~steps["seen_again"] & (steps["work_hours"] > STUCK_HOURS)]
+    columns = ["case", "priority", "from_team", "team", "time", "work_hours"]
+    return stuck.sort_values("work_hours", ascending=False)[columns].reset_index(drop=True)

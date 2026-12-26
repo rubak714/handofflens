@@ -52,3 +52,10 @@ def test_later_events_do_not_change_an_old_week():
 )
 def test_a_small_move_is_not_news(value, more_is_better, expected):
     assert brief.verdict(value, [0.58, 0.62, 0.65, 0.61], more_is_better) == expected
+
+
+def test_the_stuck_list_names_who_has_the_case():
+    stuck = brief.stuck_cases(LOG, "2016-W10")
+    assert stuck["case"].tolist() == ["B"]
+    assert stuck.loc[0, "team"] == "Server"
+    assert stuck.loc[0, "work_hours"] == 38  # Tuesday 10:00 to the end of Friday

@@ -2,6 +2,7 @@
 
 import subprocess
 import sys
+from pathlib import Path
 
 
 def run(*args):
@@ -23,3 +24,8 @@ def test_a_problem_is_one_line_not_a_traceback():
         assert result.returncode == 1
         assert result.stderr.startswith("Problem:")
         assert "Traceback" not in result.stderr
+
+
+def test_the_example_briefs_are_up_to_date():
+    for page in Path("docs/briefs").glob("2016-*.md"):
+        assert run("brief", page.stem).stdout == page.read_text(encoding="utf-8"), page

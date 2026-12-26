@@ -4,6 +4,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from handofflens.analysis import load
+from handofflens.brief import write_brief
+
 
 def run(*args):
     return subprocess.run(
@@ -27,5 +30,6 @@ def test_a_problem_is_one_line_not_a_traceback():
 
 
 def test_the_example_briefs_are_up_to_date():
+    log = load()
     for page in Path("docs/briefs").glob("2016-*.md"):
-        assert run("brief", page.stem).stdout == page.read_text(encoding="utf-8"), page
+        assert write_brief(log, page.stem) == page.read_text(encoding="utf-8"), page

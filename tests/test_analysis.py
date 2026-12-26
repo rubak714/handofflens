@@ -117,3 +117,17 @@ def test_events_after_the_date_are_ignored():
     assert not steps.loc[1, "seen_again"]
     assert steps.loc[1, "work_hours"] == 10
     assert not steps.loc[1, "sent_back"]
+
+
+def test_by_wait_shares_add_up():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 09:30", "Network", "open"),
+            ("A", "07 10:00", "Desk", "open"),
+            ("A", "10 09:30", "Desk", "done"),
+        )
+    )
+    table = analysis.by_wait(steps).set_index("wait")
+    assert table.loc["up to 1 hour", "share_of_handoffs"] == 0.5
+    assert table.loc["2 to 5 days", "share_of_waiting"] == pytest.approx(29.5 / 30)

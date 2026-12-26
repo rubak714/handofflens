@@ -15,6 +15,7 @@ DATA = Path(__file__).parent.parent / "data" / "events.csv.gz"
 
 DAY_START, DAY_END = 8, 18  # working day, Monday to Friday (an assumption)
 TARGET_HOURS = 4  # a handoff should be picked up within this many working hours
+STUCK_HOURS = 20  # two working days without any update after a handoff
 
 
 @dataclass(frozen=True)
@@ -141,6 +142,24 @@ def where_time_goes(steps: pd.DataFrame) -> pd.Series:
         "With a team, after the first look",
     )
     return live["hours"].groupby(part).sum()
+
+
+def by_wait(steps: pd.DataFrame) -> pd.DataFrame:
+    """Do many short waits add up, or do a few long ones?"""
+    waits = steps.loc[steps["pickup"], "work_hours"]
+    names = [
+        "up to 1 hour",
+        "1 to 4 hours",
+        "4 to 10 hours",
+        "1 to 2 days",
+        "2 to 5 days",
+        "over 1 week",
+    ]
+    bucket = pd.cut(waits, [-1, 1, 4, 10, 20, 50, np.inf], labels=names)
+    table = waits.groupby(bucket, observed=False).agg(["size", "sum"])
+    table = (table / table.sum()).fillna(0)
+    table.columns = ["share_of_handoffs", "share_of_waiting"]
+    return table.rename_axis("wait").reset_index()
 
 
 def pickups(steps: pd.DataFrame, by: list[str]) -> pd.DataFrame:

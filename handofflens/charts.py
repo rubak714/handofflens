@@ -171,3 +171,22 @@ def week_line(weeks: pd.DataFrame, average: float) -> alt.Chart:
         color=MUTED, strokeDash=[6, 4], strokeWidth=1.5
     )
     return _style((area + rule.encode(y="average:Q") + line + points).properties(height=300))
+
+
+def cost_bars(result: dict) -> alt.Chart:
+    table = pd.DataFrame(
+        {
+            "part": ["Extra work for the teams", "Lost time of the requesters"],
+            "euros": [result["handling"], result["waiting"]],
+        }
+    )
+    base = alt.Chart(table).encode(
+        y=alt.Y("part:N", title=None, axis=alt.Axis(labelLimit=220)),
+        x=alt.X("euros:Q", title="Euros", axis=alt.Axis(format="~s", tickCount=5)),
+        tooltip=["part", alt.Tooltip("euros:Q", format=",.0f")],
+    )
+    bars = base.mark_bar(size=24, cornerRadiusEnd=4, color=VIOLET)
+    labels = base.mark_text(dx=8, align="left", color=INK, fontSize=12).encode(
+        text=alt.Text("euros:Q", format=",.0f")
+    )
+    return _style((bars + labels).properties(height=200))

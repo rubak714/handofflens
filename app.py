@@ -59,6 +59,46 @@ def weekly_brief(path) -> None:
         st.markdown(text)
 
 
+def cost_page(steps) -> None:
+    st.warning(
+        "The log holds no money. These numbers are only as good as the assumptions, so change them."
+    )
+    base = analysis.BASE
+    left, right = st.columns([2, 3], gap="medium")
+    with left, st.container(border=True, key="card-assumptions"):
+        section("tune", "violet", "Assumptions", "Start with your own numbers, if you know them")
+        costs = analysis.Costs(
+            handling_minutes=st.slider(
+                "Minutes of extra work for each handoff", 0, 60, int(base.handling_minutes)
+            ),
+            handling_rate=st.number_input(
+                "Cost of an IT hour in €", 0.0, 500.0, base.handling_rate, help="Destatis, 2025"
+            ),
+            lost_share=st.slider(
+                "Working time a requester loses while waiting, in %",
+                0,
+                50,
+                int(base.lost_share * 100),
+            )
+            / 100,
+            requester_rate=st.number_input(
+                "Cost of a requester's hour in €",
+                0.0,
+                500.0,
+                base.requester_rate,
+                help="Destatis, 2025",
+            ),
+            longest_wait=st.slider(
+                "Count a wait for this many working hours at most", 0, 100, int(base.longest_wait)
+            ),
+        )
+    with right, st.container(border=True, key="card-cost"):
+        result = analysis.cost(steps, costs)
+        section("payments", "violet", "Assumed cost of all handoffs", "For the whole log")
+        st.metric("Total", f"€{result['total']:,.0f}")
+        st.altair_chart(charts.cost_bars(result), width="stretch")
+
+
 def dashboard(steps) -> None:
     priorities = sorted(steps["priority"].unique())
     picked = st.pills("Priority", priorities, selection_mode="multi", default=priorities)
@@ -163,8 +203,10 @@ LOG = os.environ.get("HANDOFFLENS_LOG", analysis.DATA)  # your own event log, if
 steps = all_steps(LOG)
 
 st.title("Where work waits between teams")
-tab_page, tab_brief = st.tabs(["Dashboard", "Weekly brief"])
+tab_page, tab_brief, tab_cost = st.tabs(["Dashboard", "Weekly brief", "What does it cost?"])
 with tab_page:
     dashboard(steps)
 with tab_brief:
     weekly_brief(LOG)
+with tab_cost:
+    cost_page(steps)

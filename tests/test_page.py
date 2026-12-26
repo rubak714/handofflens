@@ -37,3 +37,12 @@ def test_the_brief_changes_with_the_week():
     page.selectbox[0].set_value("2016-W19").run()
     assert not page.exception
     assert any("week 19 of 2016" in text.value for text in page.markdown)
+
+
+def test_other_assumptions_give_another_cost():
+    page = open_page()
+    total = next(tile for tile in page.metric if tile.label == "Total")
+    assert total.value == "€386,753"
+    page.slider[0].set_value(0).run()
+    total = next(tile for tile in page.metric if tile.label == "Total")
+    assert total.value == "€202,907"

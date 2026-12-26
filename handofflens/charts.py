@@ -35,7 +35,13 @@ def wait_bars(table: pd.DataFrame) -> alt.Chart:
     names = {"share_of_handoffs": "Share of handoffs", "share_of_waiting": "Share of all waiting"}
     long = table.rename(columns=names).melt("wait", var_name="share", value_name="part")
     base = alt.Chart(long).encode(
-        x=alt.X("wait:N", sort=list(table["wait"]), title=None, axis=alt.Axis(labelAngle=0)),
+        x=alt.X(
+            "wait:N",
+            sort=list(table["wait"]),
+            title=None,
+            axis=alt.Axis(labelAngle=0),
+            scale=alt.Scale(paddingInner=0.65, paddingOuter=0.3),
+        ),
         xOffset=alt.XOffset("share:N", sort=list(names.values())),
         y=alt.Y("part:Q", title=None, axis=alt.Axis(format="%", tickCount=5)),
         tooltip=["wait", "share", alt.Tooltip("part:Q", format=".1%", title="part")],

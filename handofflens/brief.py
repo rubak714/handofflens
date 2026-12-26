@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from .analysis import STUCK_HOURS, TARGET_HOURS, add_steps
+from .analysis import STUCK_HOURS, TARGET_HOURS, add_steps, pickups
 
 
 def week_bounds(week: str) -> tuple[pd.Timestamp, pd.Timestamp]:
@@ -46,3 +46,54 @@ def stuck_cases(log: pd.DataFrame, week: str) -> pd.DataFrame:
     stuck = steps[steps["pickup"] & ~steps["seen_again"] & (steps["work_hours"] > STUCK_HOURS)]
     columns = ["case", "priority", "from_team", "team", "time", "work_hours"]
     return stuck.sort_values("work_hours", ascending=False)[columns].reset_index(drop=True)
+
+
+def decisions(log: pd.DataFrame, week: str) -> list[dict]:
+    """Up to three things to decide, from the last four weeks. Each has an owner and a number."""
+    start, end = week_bounds(week)
+    steps = add_steps(log, as_of=end)
+    recent = steps[steps["time"] >= start - pd.Timedelta(weeks=3)]
+    found = []
+
+    stuck = stuck_cases(log, week)
+    if len(stuck):
+        holders = stuck["team"].value_counts().head(3)
+        found.append(
+            {
+                "ask": f"Clear the stuck list, starting with {listed(holders)}",
+                "owner": "The leads of these teams",
+                "metric": f"Stuck handoffs, now {len(stuck)}",
+            }
+        )
+
+    teams = pickups(recent, ["team"])
+    teams = teams[teams["handoffs"] >= 40].sort_values("on_time")
+    if len(teams):
+        slow = teams.iloc[0]
+        found.append(
+            {
+                "ask": f"Agree with {slow['team']} on who watches its incoming queue",
+                "owner": f"Lead of {slow['team']}",
+                "metric": f"Picked up within {TARGET_HOURS} hours, now {slow['on_time']:.0%}",
+            }
+        )
+
+    routes = pickups(recent, ["from_team", "team"])
+    routes = routes[routes["handoffs"] >= 20].assign(
+        bounced=lambda r: (r["handoffs"] * r["sent_back"]).round().astype(int)
+    )
+    if len(routes) and routes["bounced"].max() > 0:
+        route = routes.sort_values("bounced").iloc[-1]
+        found.append(
+            {
+                "ask": f"Write down what {route['team']} needs before {route['from_team']} "
+                "hands a case over",
+                "owner": f"Leads of {route['from_team']} and {route['team']}",
+                "metric": f"Sent straight back, now {route['bounced']} of {route['handoffs']}",
+            }
+        )
+    return found
+
+
+def listed(counts: pd.Series) -> str:
+    return ", ".join(f"{team} ({count})" for team, count in counts.items())

@@ -59,3 +59,17 @@ def test_the_stuck_list_names_who_has_the_case():
     assert stuck["case"].tolist() == ["B"]
     assert stuck.loc[0, "team"] == "Server"
     assert stuck.loc[0, "work_hours"] == 38  # Tuesday 10:00 to the end of Friday
+
+
+def test_decisions_name_a_team_an_owner_and_a_number():
+    first = brief.decisions(LOG, "2016-W10")[0]
+    assert first == {
+        "ask": "Clear the stuck list, starting with Server (1)",
+        "owner": "The leads of these teams",
+        "metric": "Stuck handoffs, now 1",
+    }
+
+
+def test_a_small_team_is_not_put_on_the_spot():
+    # Network and Server have fewer than 40 handoffs, too few to judge them.
+    assert len(brief.decisions(LOG, "2016-W10")) == 1

@@ -247,3 +247,19 @@ def test_alerts_by_hand():
     alert = analysis.alert_test(steps, weeks=1, limits=(20,)).iloc[0]
     assert alert["alerts"] == 1
     assert alert["waiting_after_alert"] == pytest.approx(20 / 44)
+
+
+def test_route_grid_counts_every_direction_alone():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "open"),
+            ("A", "07 11:00", "Desk", "done"),
+            ("B", "07 09:00", "Desk", "open"),
+            ("B", "07 10:00", "Network", "done"),
+        )
+    )
+    grid = analysis.route_grid(steps).set_index(["from_team", "team"])
+    assert grid.loc[("Desk", "Network"), "handoffs"] == 2
+    assert grid.loc[("Desk", "Network"), "sent_back"] == 0.5
+    assert grid.loc[("Network", "Desk"), "sent_back"] == 0

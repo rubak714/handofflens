@@ -246,3 +246,15 @@ def alert_test(steps: pd.DataFrame, weeks: int, limits=(10, 20, 30, 50)) -> pd.D
         for limit in limits
     ]
     return pd.DataFrame(rows)
+
+
+def route_grid(steps: pd.DataFrame, size: int = 9) -> pd.DataFrame:
+    """How often a handoff is sent straight back, between the busiest teams."""
+    handoffs = steps[steps["handoff"]]
+    busiest = pd.concat([handoffs["from_team"], handoffs["team"]]).value_counts().index[:size]
+    between = handoffs[handoffs["from_team"].isin(busiest) & handoffs["team"].isin(busiest)]
+    return (
+        between.groupby(["from_team", "team"])
+        .agg(handoffs=("handoff", "size"), sent_back=("sent_back", "mean"))
+        .reset_index()
+    )

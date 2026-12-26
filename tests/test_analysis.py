@@ -171,3 +171,17 @@ def test_cost_by_hand():
     assert result["handling"] == 60  # two handoffs, half an hour each
     assert result["waiting"] == pytest.approx(96)  # 4 + 20 hours, not 4 + 90
     assert result["total"] == pytest.approx(156)
+
+
+def test_a_log_without_a_team_column_is_refused(tmp_path):
+    path = tmp_path / "log.csv"
+    path.write_text("case,time,state,type,priority\nA,2016-03-07 09:00,open,x,1\n")
+    with pytest.raises(ValueError, match="team"):
+        analysis.load(path)
+
+
+def test_an_unknown_state_is_refused(tmp_path):
+    path = tmp_path / "log.csv"
+    path.write_text("case,time,team,state,type,priority\nA,2016-03-07 09:00,Desk,asleep,x,1\n")
+    with pytest.raises(ValueError, match="asleep"):
+        analysis.load(path)

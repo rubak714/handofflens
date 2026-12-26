@@ -34,8 +34,15 @@ BASE = Costs()
 HIGH = Costs(handling_minutes=20, lost_share=0.10)
 
 
+COLUMNS = ["case", "time", "team", "state", "type", "priority"]
+
+
 def load(path=DATA) -> pd.DataFrame:
-    log = pd.read_csv(path, parse_dates=["time"])
+    log = pd.read_csv(path)
+    missing = [name for name in COLUMNS if name not in log]
+    if missing:
+        raise ValueError(f"the log needs these columns too: {', '.join(missing)}")
+    log["time"] = pd.to_datetime(log["time"])
     unknown = set(log["state"]) - {"open", "waiting", "done"}
     if unknown:
         raise ValueError(f"state must be open, waiting or done, found: {sorted(unknown)}")

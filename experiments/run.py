@@ -3,7 +3,10 @@
 python -m experiments.run
 """
 
+from itertools import combinations
 from pathlib import Path
+
+import pandas as pd
 
 from experiments.report import table, write_block
 from handofflens import analysis
@@ -76,11 +79,40 @@ def slow_teams(steps) -> str:
     return table(["Picked up on time", "Weeks 1 to 7", "Weeks 8 to 13"], rows)
 
 
+def luck(steps) -> str:
+    """Split the ten slowest teams in every possible way, and compare two groups nobody touched."""
+    before = steps[steps["pickup"] & (steps["time"] < "2016-04-18")]
+    after = steps[steps["pickup"] & steps["time"].between("2016-04-18", "2016-05-29 23:59")]
+    tables = []
+    for part in (before, after):
+        on_time = part["work_hours"] <= analysis.TARGET_HOURS
+        tables.append(on_time.groupby(part["team"]).agg(["sum", "size"]))
+    first, second = tables
+    known = first[(first["size"] >= 100) & (second["size"].reindex(first.index) >= 50)]
+    ten = (known["sum"] / known["size"]).nsmallest(10).index
+
+    def change(teams) -> float:
+        rates = [t.loc[teams, "sum"].sum() / t.loc[teams, "size"].sum() for t in tables]
+        return rates[1] - rates[0]
+
+    gaps = []
+    for pilot in combinations(ten, 5):
+        gaps.append(abs(change(list(pilot)) - change(list(ten.difference(pilot)))) * 100)
+    typical, large = pd.Series(gaps).quantile([0.5, 0.95])
+    rows = [
+        ["Possible splits of the ten slowest teams", f"{len(gaps)}"],
+        ["Typical difference between two untouched groups", f"{typical:.0f} points"],
+        ["Difference that luck reaches in 1 of 20 splits", f"{large:.0f} points"],
+    ]
+    return table(["", "Result"], rows)
+
+
 EXPERIMENTS = {
     "routing": routing,
     "hard-cases": hard_cases,
     "reminders": reminders,
     "slow-teams": slow_teams,
+    "luck": luck,
 }
 
 

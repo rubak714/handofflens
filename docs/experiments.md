@@ -86,3 +86,20 @@ This project changed nothing at this company, and the log mentions no pilot.
 **The answer: yes, easily.** The five slowest teams went from 30% to 55% without any pilot. Whoever
 had started one in week 8 would have celebrated. A team is often chosen in its worst weeks, and
 afterwards it returns to normal. So every pilot needs a comparison group.
+
+## 🎲 How much better must a pilot be, to be more than luck?
+
+**The test.** Take the ten slowest teams, split them into two groups of five in every possible way, and
+compare how both groups changed. Neither was touched, so every difference is luck.
+
+<!-- luck:start -->
+|  | Result |
+|---|---:|
+| Possible splits of the ten slowest teams | 252 |
+| Typical difference between two untouched groups | 9 points |
+| Difference that luck reaches in 1 of 20 splits | 24 points |
+<!-- luck:end -->
+
+**The answer: more than 24 points.** That is a lot, because only a few teams take part and they differ so
+much. A pilot that improves by 10 points may be good, but it cannot prove it. More teams or a longer
+pilot would make the test sharper.

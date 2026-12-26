@@ -29,3 +29,11 @@ def test_no_priority_shows_a_hint_instead_of_an_error():
     page.button_group[0].set_value([]).run()
     assert not page.exception
     assert "at least one priority" in page.info[0].value
+
+
+def test_the_brief_changes_with_the_week():
+    page = open_page()
+    assert any("week 22 of 2016" in text.value for text in page.markdown)
+    page.selectbox[0].set_value("2016-W19").run()
+    assert not page.exception
+    assert any("week 19 of 2016" in text.value for text in page.markdown)

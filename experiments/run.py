@@ -26,7 +26,22 @@ def routing(steps) -> str:
     return table(header, rows)
 
 
-EXPERIMENTS = {"routing": routing}
+def hard_cases(steps) -> str:
+    r = analysis.like_for_like(analysis.case_table(steps))
+    days = "{:.1f} days".format
+    rows = [
+        ["All cases", days(r["raw_without"] / 24), days(r["raw_with"] / 24)],
+        [
+            "Same type and same priority",
+            days(r["matched_without"] / 24),
+            days(r["matched_with"] / 24),
+        ],
+    ]
+    note = f"\n\nSlower with a handoff in {r['groups_slower']} of {r['groups']} comparable groups."
+    return table(["Typical open time", "No handoff", "With a handoff"], rows) + note
+
+
+EXPERIMENTS = {"routing": routing, "hard-cases": hard_cases}
 
 
 def main() -> None:

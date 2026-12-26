@@ -67,3 +67,27 @@ def handoff_bars(table: pd.DataFrame) -> alt.Chart:
         text=alt.Text("days:Q", format=".1f")
     )
     return _style((bars + labels).properties(height=280))
+
+
+def time_split(parts: pd.Series) -> alt.Chart:
+    order = [
+        "Handed over, not picked up yet",
+        "With a team, after the first look",
+        "Waiting for the requester or a supplier",
+    ]
+    table = (parts / parts.sum()).reindex(order).fillna(0)
+    table = table.rename_axis("part").reset_index(name="share")
+    base = alt.Chart(table).encode(
+        y=alt.Y("part:N", sort=order, title=None, axis=alt.Axis(labelLimit=260)),
+        x=alt.X("share:Q", title="Share of all open hours", axis=alt.Axis(format="%", tickCount=5)),
+        tooltip=["part", alt.Tooltip("share:Q", format=".1%")],
+    )
+    bars = base.mark_bar(size=24, cornerRadiusEnd=4).encode(
+        color=alt.Color(
+            "part:N", scale=alt.Scale(domain=order, range=[ORANGE, BLUE, VIOLET]), legend=None
+        )
+    )
+    labels = base.mark_text(dx=8, align="left", color=INK, fontSize=12).encode(
+        text=alt.Text("share:Q", format=".0%")
+    )
+    return _style((bars + labels).properties(height=280))

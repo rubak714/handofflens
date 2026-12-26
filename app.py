@@ -60,3 +60,14 @@ with left, st.container(border=True, key="card-handoffs"):
     handoffs = analysis.by_handoffs(analysis.case_table(steps))
     st.altair_chart(charts.handoff_bars(handoffs), width="stretch")
     table(handoffs)
+
+with right, st.container(border=True, key="card-time"):
+    section(
+        "timelapse",
+        "violet",
+        "Where the open time goes",
+        "Calendar hours from the first event until the case is resolved",
+    )
+    parts = analysis.where_time_goes(steps)
+    st.altair_chart(charts.time_split(parts), width="stretch")
+    table(parts.rename_axis("part").reset_index())

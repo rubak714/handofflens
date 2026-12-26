@@ -83,3 +83,14 @@ with left, st.container(border=True, key="card-teams"):
     teams = analysis.pickups(steps, ["team"])
     st.altair_chart(charts.team_bars(teams.head(10)), width="stretch")
     table(teams)
+
+with right, st.container(border=True, key="card-routes"):
+    section(
+        "undo",
+        "red",
+        "Which handoffs do not stick",
+        "Share sent straight back, between the busiest teams (routes with 20 handoffs or more)",
+    )
+    grid = analysis.route_grid(steps)
+    st.altair_chart(charts.route_heatmap(grid), width="stretch")
+    table(grid)

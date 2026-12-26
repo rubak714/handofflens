@@ -110,3 +110,30 @@ def team_bars(teams: pd.DataFrame) -> alt.Chart:
         text=alt.Text("hours_over_target:Q", format=",.0f")
     )
     return _style((bars + labels).properties(height=340))
+
+
+def route_heatmap(grid: pd.DataFrame, fewest: int = 20) -> alt.Chart:
+    """Routes with fewer handoffs than `fewest` stay empty: a share of 3 cases means nothing."""
+    grid = grid[grid["handoffs"] >= fewest]
+    base = alt.Chart(grid).encode(
+        x=alt.X("team:N", title="Given to", axis=alt.Axis(labelAngle=-40)),
+        y=alt.Y("from_team:N", title="Given by"),
+        tooltip=[
+            alt.Tooltip("from_team:N", title="given by"),
+            alt.Tooltip("team:N", title="given to"),
+            alt.Tooltip("handoffs:Q", format=","),
+            alt.Tooltip("sent_back:Q", format=".0%", title="sent straight back"),
+        ],
+    )
+    cells = base.mark_rect(cornerRadius=3, stroke="white", strokeWidth=2).encode(
+        color=alt.Color(
+            "sent_back:Q",
+            scale=alt.Scale(range=WARM_RAMP, domain=[0, 0.2, 0.4, 0.6, 0.8], clamp=True),
+            legend=alt.Legend(format="%", gradientLength=220),
+        )
+    )
+    labels = base.mark_text(fontSize=12).encode(
+        text=alt.Text("sent_back:Q", format=".0%"),
+        color=alt.condition("datum.sent_back > 0.45", alt.value("white"), alt.value(INK)),
+    )
+    return _style((cells + labels).properties(height=340))

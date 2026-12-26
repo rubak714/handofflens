@@ -31,3 +31,11 @@ def week_numbers(log: pd.DataFrame, week: str) -> dict:
         "returned": this_week.loc[this_week["handoff"], "returned"].mean(),
         "stuck": len(stuck),
     }
+
+
+def verdict(value: float, before: list[float], more_is_better: bool) -> str:
+    """Only a value outside the range of the weeks before counts as a change."""
+    if min(before) <= value <= max(before):
+        return "➖ normal"
+    better = (value > max(before)) == more_is_better
+    return "✅ better" if better else "⚠️ worse"

@@ -38,3 +38,17 @@ def test_later_events_do_not_change_an_old_week():
     end = brief.week_bounds("2016-W10")[1]
     known_then = LOG[LOG["time"] < end]
     assert brief.week_numbers(LOG, "2016-W10") == brief.week_numbers(known_then, "2016-W10")
+
+
+@pytest.mark.parametrize(
+    ("value", "more_is_better", "expected"),
+    [
+        (0.60, True, "➖ normal"),
+        (0.70, True, "✅ better"),
+        (0.50, True, "⚠️ worse"),
+        (0.70, False, "⚠️ worse"),
+        (0.50, False, "✅ better"),
+    ],
+)
+def test_a_small_move_is_not_news(value, more_is_better, expected):
+    assert brief.verdict(value, [0.58, 0.62, 0.65, 0.61], more_is_better) == expected

@@ -52,3 +52,15 @@ def test_the_first_event_of_the_next_case_is_no_handoff():
         make_log(("A", "07 09:00", "Desk", "done"), ("B", "07 09:30", "Network", "done"))
     )
     assert not steps["handoff"].any()
+
+
+def test_a_missing_team_is_no_handoff():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", None, "open"),
+            ("A", "07 11:00", "Desk", "done"),
+        )
+    )
+    assert not steps["handoff"].any()
+    assert not steps["returned"].any()

@@ -73,3 +73,13 @@ def test_decisions_name_a_team_an_owner_and_a_number():
 def test_a_small_team_is_not_put_on_the_spot():
     # Network and Server have fewer than 40 handoffs, too few to judge them.
     assert len(brief.decisions(LOG, "2016-W10")) == 1
+
+
+def test_a_brief_needs_four_weeks_to_compare_with():
+    with pytest.raises(ValueError, match="fewer than four"):
+        brief.write_brief(LOG, "2016-W10")
+
+
+def test_a_brief_needs_events():
+    with pytest.raises(ValueError, match="no events"):
+        brief.write_brief(LOG, "2016-W30")

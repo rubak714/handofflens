@@ -91,3 +91,22 @@ def time_split(parts: pd.Series) -> alt.Chart:
         text=alt.Text("share:Q", format=".0%")
     )
     return _style((bars + labels).properties(height=280))
+
+
+def team_bars(teams: pd.DataFrame) -> alt.Chart:
+    base = alt.Chart(teams).encode(
+        y=alt.Y("team:N", sort=None, title=None),
+        x=alt.X("hours_over_target:Q", title="Working hours beyond the target"),
+        tooltip=[
+            "team",
+            alt.Tooltip("handoffs:Q", format=",", title="handoffs received"),
+            alt.Tooltip("on_time:Q", format=".0%", title="picked up on time"),
+            alt.Tooltip("stuck:Q", format=",", title="stuck for two days"),
+            alt.Tooltip("hours_over_target:Q", format=",.0f", title="hours beyond the target"),
+        ],
+    )
+    bars = base.mark_bar(size=18, cornerRadiusEnd=4, color=ORANGE)
+    labels = base.mark_text(dx=6, align="left", color=INK, fontSize=12).encode(
+        text=alt.Text("hours_over_target:Q", format=",.0f")
+    )
+    return _style((bars + labels).properties(height=340))

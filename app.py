@@ -71,3 +71,15 @@ with right, st.container(border=True, key="card-time"):
     parts = analysis.where_time_goes(steps)
     st.altair_chart(charts.time_split(parts), width="stretch")
     table(parts.rename_axis("part").reset_index())
+
+left, right = st.columns(2, gap="medium")
+with left, st.container(border=True, key="card-teams"):
+    section(
+        "groups",
+        "orange",
+        "Where incoming work waits",
+        f"Working hours beyond the {analysis.TARGET_HOURS} hour target, by receiving team",
+    )
+    teams = analysis.pickups(steps, ["team"])
+    st.altair_chart(charts.team_bars(teams.head(10)), width="stretch")
+    table(teams)

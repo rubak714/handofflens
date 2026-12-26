@@ -48,7 +48,7 @@ def working_hours(start: pd.Series, end: pd.Series) -> pd.Series:
         days = t.to_numpy().astype("datetime64[D]")
         full_days = np.busday_count(np.datetime64("1970-01-01"), days)
         hour = (t - t.dt.normalize()).dt.total_seconds() / 3600
-        today = (hour.clip(DAY_START, DAY_END) - DAY_START).where(t.dt.weekday < 5, 0)
+        today = (hour.clip(DAY_START, DAY_END) - DAY_START).where(t.dt.day_of_week < 5, 0)
         return full_days * (DAY_END - DAY_START) + today.to_numpy()
 
     return pd.Series(since_epoch(end) - since_epoch(start), index=start.index)

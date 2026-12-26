@@ -32,3 +32,23 @@ def hours(start, end):
 )
 def test_working_hours(start, end, expected):
     assert hours(start, end) == pytest.approx(expected)
+
+
+def test_a_change_of_team_is_a_handoff():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Desk", "open"),
+            ("A", "07 11:00", "Network", "open"),
+            ("A", "07 14:00", "Network", "done"),
+        )
+    )
+    assert steps["handoff"].tolist() == [False, False, True, False]
+    assert steps.loc[2, "work_hours"] == 3
+
+
+def test_the_first_event_of_the_next_case_is_no_handoff():
+    steps = analysis.add_steps(
+        make_log(("A", "07 09:00", "Desk", "done"), ("B", "07 09:30", "Network", "done"))
+    )
+    assert not steps["handoff"].any()

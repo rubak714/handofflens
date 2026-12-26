@@ -34,6 +34,7 @@ def week_numbers(log: pd.DataFrame, week: str) -> dict:
 
 def verdict(value: float, before: list[float], more_is_better: bool) -> str:
     """Only a value outside the range of the weeks before counts as a change."""
+    value, before = round(value, 2), [round(v, 2) for v in before]  # as the reader sees them
     if min(before) <= value <= max(before):
         return "➖ normal"
     better = (value > max(before)) == more_is_better

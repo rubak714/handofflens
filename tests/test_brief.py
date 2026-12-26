@@ -83,3 +83,8 @@ def test_a_brief_needs_four_weeks_to_compare_with():
 def test_a_brief_needs_events():
     with pytest.raises(ValueError, match="no events"):
         brief.write_brief(LOG, "2016-W30")
+
+
+def test_the_verdict_fits_the_rounded_numbers_in_the_table():
+    # The table shows 24% and a range that starts at 24%. "Better" would confuse everybody.
+    assert brief.verdict(0.2437, [0.2439, 0.29, 0.28, 0.27], False) == "➖ normal"

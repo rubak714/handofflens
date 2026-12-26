@@ -7,9 +7,17 @@ import streamlit as st
 from handofflens import analysis, charts
 
 st.set_page_config(page_title="HandoffLens", page_icon="🔎", layout="wide")
+TILE_COLORS = [charts.BLUE, charts.GREEN, charts.GREEN, charts.RED, charts.ORANGE, charts.VIOLET]
+# White cards on a light page, and a coloured edge on each headline number.
 st.html(
     "<style>.stApp {background: #f6f7f9}"
-    "[data-testid='stVerticalBlock'][class*='st-key-card'] {background: white}</style>"
+    "[data-testid='stVerticalBlock'][class*='st-key-card'] {background: white}"
+    + "".join(
+        f".st-key-tile{i} {{background: white; border-radius: 8px; padding: 12px 16px;"
+        f" border-top: 4px solid {color}}}"
+        for i, color in enumerate(TILE_COLORS)
+    )
+    + "</style>"
 )
 
 
@@ -37,6 +45,28 @@ LOG = os.environ.get("HANDOFFLENS_LOG", analysis.DATA)  # your own event log, if
 steps = all_steps(LOG)
 
 st.title("Where work waits between teams")
+
+numbers = analysis.headline(steps)
+low, high = (analysis.cost(steps, c)["total"] for c in (analysis.LOW, analysis.HIGH))
+tiles = [
+    ("Handoffs between teams", f"{numbers['handoffs']:,}", None),
+    (
+        f"Picked up in {analysis.TARGET_HOURS} hours",
+        f"{numbers['on_time']:.0%}",
+        "Working hours, Monday to Friday, 8:00 to 18:00.",
+    ),
+    ("Typical pickup", f"{numbers['median_hours']:.1f} h", "Median, in working hours."),
+    ("Came back again", f"{numbers['returned']:.0%}", "To a team that had the case before."),
+    ("Stuck for 2 days", f"{numbers['stuck']:,}", "Two working days without any update."),
+    (
+        "Assumed cost",
+        f"€{low / 1000:,.0f}k to {high / 1000:,.0f}k",
+        "Not measured. The log holds no money, see the assumptions.",
+    ),
+]
+for i, (column, (label, value, note)) in enumerate(zip(st.columns(6), tiles, strict=True)):
+    with column, st.container(key=f"tile{i}"):
+        st.metric(label, value, help=note)
 
 with st.container(border=True, key="card-waits"):
     section(

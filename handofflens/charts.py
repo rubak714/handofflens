@@ -7,6 +7,7 @@ BLUE = "#257de0"
 ORANGE = "#f47230"
 GREEN = "#00b894"
 VIOLET = "#6a4ce2"
+RED = "#ec4647"
 WARM_RAMP = ["#fdebdf", "#f9b48d", "#f47230", "#b94a12", "#7a2d06"]
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 

@@ -258,3 +258,14 @@ def route_grid(steps: pd.DataFrame, size: int = 9) -> pd.DataFrame:
         .agg(handoffs=("handoff", "size"), sent_back=("sent_back", "mean"))
         .reset_index()
     )
+
+
+def headline(steps: pd.DataFrame) -> dict:
+    waits = steps[steps["pickup"]]
+    return {
+        "handoffs": int(steps["handoff"].sum()),
+        "on_time": (waits["work_hours"] <= TARGET_HOURS).mean(),
+        "median_hours": waits["work_hours"].median(),
+        "returned": steps.loc[steps["handoff"], "returned"].mean(),
+        "stuck": int((waits["work_hours"] > STUCK_HOURS).sum()),
+    }

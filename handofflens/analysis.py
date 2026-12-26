@@ -70,6 +70,11 @@ def add_steps(log: pd.DataFrame, as_of: pd.Timestamp | None = None) -> pd.DataFr
     seen = steps.dropna(subset="team").duplicated(["case", "team"])
     steps["returned"] = steps["handoff"] & seen.reindex(steps.index, fill_value=False)
 
+    # Sent back: the very next handoff returns the case to the team that gave it away.
+    handoffs = steps[steps["handoff"]]
+    next_team = handoffs.groupby("case")["team"].shift(-1)
+    steps["sent_back"] = (next_team == handoffs["from_team"]).reindex(steps.index, fill_value=False)
+
     following = cases["time"].shift(-1)
     steps["seen_again"] = following.notna()
     steps["until"] = following.fillna(as_of if as_of is not None else steps["time"])

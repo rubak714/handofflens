@@ -76,3 +76,16 @@ def test_a_case_returns_when_the_team_had_it_before():
         )
     )
     assert steps["returned"].tolist() == [False, False, False, True]
+
+
+def test_sent_back_marks_the_handoff_that_did_not_stick():
+    steps = analysis.add_steps(
+        make_log(
+            ("A", "07 09:00", "Desk", "open"),
+            ("A", "07 10:00", "Network", "open"),
+            ("A", "07 11:00", "Network", "open"),
+            ("A", "07 12:00", "Desk", "open"),
+            ("A", "07 13:00", "Server", "done"),
+        )
+    )
+    assert steps["sent_back"].tolist() == [False, True, False, False, False]

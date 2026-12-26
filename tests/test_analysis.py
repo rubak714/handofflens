@@ -263,3 +263,9 @@ def test_route_grid_counts_every_direction_alone():
     assert grid.loc[("Desk", "Network"), "handoffs"] == 2
     assert grid.loc[("Desk", "Network"), "sent_back"] == 0.5
     assert grid.loc[("Network", "Desk"), "sent_back"] == 0
+
+
+def test_the_empty_end_of_the_log_is_no_normal_week():
+    weeks = analysis.by_week(analysis.add_steps(analysis.load()))
+    assert len(weeks) == 13
+    assert weeks["week"].max() == pd.Timestamp("2016-05-23")

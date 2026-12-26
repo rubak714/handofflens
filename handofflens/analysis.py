@@ -272,13 +272,15 @@ def headline(steps: pd.DataFrame) -> dict:
 
 
 def by_week(steps: pd.DataFrame) -> pd.DataFrame:
-    """Weeks with fewer than 500 handoffs are only the tail of the log, so they are left out."""
-    waits = steps[steps["pickup"]]
-    monday = waits["time"].dt.to_period("W").dt.start_time
-    table = (
-        waits.assign(on_time=waits["work_hours"] <= TARGET_HOURS)
-        .groupby(monday.rename("week"))
-        .agg(handoffs=("on_time", "size"), on_time=("on_time", "mean"))
-        .reset_index()
+    """Leaves out the end of the log, where no new cases arrive and only old ones are left."""
+
+    def monday(rows: pd.DataFrame) -> pd.Series:
+        return rows["time"].dt.to_period("W").dt.start_time.rename("week")
+
+    waits = steps[steps["pickup"]].assign(on_time=lambda w: w["work_hours"] <= TARGET_HOURS)
+    first = steps.drop_duplicates("case")
+    table = waits.groupby(monday(waits)).agg(
+        handoffs=("on_time", "size"), on_time=("on_time", "mean")
     )
-    return table[table["handoffs"] >= 500]
+    table["new_cases"] = first.groupby(monday(first)).size()
+    return table[table["new_cases"] >= table["new_cases"].median() / 2].reset_index()

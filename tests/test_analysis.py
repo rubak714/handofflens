@@ -215,3 +215,19 @@ def test_routing_test_learns_from_the_past_only():
         "fixed": 3,
         "broken": 2,
     }
+
+
+def test_like_for_like_compares_inside_one_type():
+    slow = many("moved", 10, "Desk", "Network", kind="Server room")
+    slow.loc[slow["state"] == "done", "time"] += pd.Timedelta(hours=5)
+    log = pd.concat(
+        [
+            slow,
+            many("kept", 10, "Desk", "Desk", kind="Server room"),
+            many("easy", 30, "Desk", "Desk"),
+        ]
+    )
+    result = analysis.like_for_like(analysis.case_table(analysis.add_steps(log)))
+    assert result["groups"] == 1  # the easy type never moved, so it proves nothing
+    assert result["matched_without"] == 1
+    assert result["matched_with"] == 6

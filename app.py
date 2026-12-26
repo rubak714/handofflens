@@ -125,7 +125,9 @@ def dashboard(steps) -> None:
             "Not measured. The log holds no money, see the assumptions.",
         ),
     ]
-    for i, (column, (label, value, note)) in enumerate(zip(st.columns(6), tiles, strict=True)):
+    for i, (column, (label, value, note)) in enumerate(
+        zip(st.columns([2, 2, 2, 2, 2, 3]), tiles, strict=True)
+    ):
         with column, st.container(key=f"tile{i}"):
             st.metric(label, value, help=note)
 
@@ -145,7 +147,7 @@ def dashboard(steps) -> None:
         section(
             "calendar_month",
             "green",
-            "Picked up on time, week by week",
+            "On time, week by week",
             f"Within {analysis.TARGET_HOURS} working hours. The dashed line is the average",
         )
         weeks = analysis.by_week(steps)

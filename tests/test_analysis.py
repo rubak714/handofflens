@@ -185,3 +185,33 @@ def test_an_unknown_state_is_refused(tmp_path):
     path.write_text("case,time,team,state,type,priority\nA,2016-03-07 09:00,Desk,asleep,x,1\n")
     with pytest.raises(ValueError, match="asleep"):
         analysis.load(path)
+
+
+def many(prefix, count, first, last, day="07", kind="Printer"):
+    """The same short case several times: opened by one team, finished by another."""
+    rows = []
+    for i in range(count):
+        rows.append((f"{prefix}{i}", f"{day} 09:00", first, "open"))
+        rows.append((f"{prefix}{i}", f"{day} 10:00", last, "done"))
+    return make_log(*rows).assign(type=kind)
+
+
+def test_routing_test_learns_from_the_past_only():
+    log = pd.concat(
+        [
+            many("past", 20, "Desk", "Network"),
+            many("fixed", 3, "Desk", "Network", day="21"),
+            many("broken", 2, "Desk", "Desk", day="22"),
+            many("new", 4, "Desk", "Server", day="23", kind="Never seen before"),
+        ]
+    )
+    cases = analysis.case_table(analysis.add_steps(log))
+    result = analysis.routing_test(cases, split="2016-03-14")
+    assert result == {
+        "later_cases": 9,
+        "later_moved": 7,
+        "rules": 1,
+        "rerouted": 5,
+        "fixed": 3,
+        "broken": 2,
+    }

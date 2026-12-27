@@ -5,12 +5,12 @@ got stuck between two teams, and writes a one-page brief for a COO: what to deci
 we will know that it worked.
 
 [![CI](https://github.com/rubak714/handofflens/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/handofflens/actions/workflows/ci.yml)
-![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-3-150458?logo=pandas&logoColor=white)
-![Streamlit](https://img.shields.io/badge/streamlit-dashboard-FF4B4B?logo=streamlit&logoColor=white)
-![Real anonymous data](https://img.shields.io/badge/data-real%2C%20anonymous-0F766E)
-![Costs are assumptions](https://img.shields.io/badge/costs-assumptions-BE185D)
-[![License: MIT](https://img.shields.io/badge/license-MIT-6D28D9)](LICENSE)
+![Python 3.13](docs/badges/python.svg)
+![pandas](docs/badges/pandas.svg)
+![Streamlit](docs/badges/streamlit.svg)
+![Real anonymous data](docs/badges/data.svg)
+![Costs are assumptions](docs/badges/costs.svg)
+[![License: MIT](docs/badges/license.svg)](LICENSE)
 
 > [!IMPORTANT]
 > **The incidents are real, the project is not.** The log comes from an unnamed IT company and is public. I

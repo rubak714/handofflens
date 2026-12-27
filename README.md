@@ -31,9 +31,9 @@ These people feel it, and this is how the project can help them:
 
 <table>
 <tr>
-<th width="170" align="left">Who</th>
-<th width="300" align="left">Their problem</th>
-<th width="300" align="left">What they get</th>
+<th width="180" align="left">Who</th>
+<th width="330" align="left">Their problem</th>
+<th width="330" align="left">What they get</th>
 </tr>
 <tr>
 <td>🙋 The person waiting</td>
@@ -76,9 +76,9 @@ HandoffLens reads a list of everything that happened to each case. Then it gives
 
 <table>
 <tr>
-<th width="170" align="left">What you get</th>
-<th width="300" align="left">What it shows</th>
-<th width="300" align="left">Look at it</th>
+<th width="180" align="left">What you get</th>
+<th width="330" align="left">What it shows</th>
+<th width="330" align="left">Look at it</th>
 </tr>
 <tr>
 <td>📊 A dashboard</td>
@@ -112,9 +112,9 @@ Each part has one job:
 
 <table>
 <tr>
-<th width="170" align="left">Part</th>
-<th width="300" align="left">Its job</th>
-<th width="300" align="left">File</th>
+<th width="180" align="left">Part</th>
+<th width="330" align="left">Its job</th>
+<th width="330" align="left">File</th>
 </tr>
 <tr>
 <td>🔀 The finder</td>
@@ -146,9 +146,9 @@ types them.
 <!-- results:start -->
 <table>
 <tr>
-<th width="170" align="left">What I measured</th>
-<th width="300" align="left">What it means</th>
-<th width="300" align="left">Result</th>
+<th width="180" align="left">What I measured</th>
+<th width="330" align="left">What it means</th>
+<th width="330" align="left">Result</th>
 </tr>
 <tr>
 <td>🤝 Handoffs</td>
@@ -182,9 +182,9 @@ types them.
 
 <table>
 <tr>
-<th width="170" align="left">Idea</th>
-<th width="300" align="left">Why</th>
-<th width="300" align="left">Would I do it?</th>
+<th width="180" align="left">Idea</th>
+<th width="330" align="left">Why</th>
+<th width="330" align="left">Would I do it?</th>
 </tr>
 <tr>
 <td>⏰ Send a reminder after two working days</td>
@@ -227,9 +227,9 @@ I kept the list short. Every tool has a real job here:
 
 <table>
 <tr>
-<th width="170" align="left">Tool</th>
-<th width="300" align="left">Why it is here</th>
-<th width="300" align="left">Its job in one word</th>
+<th width="180" align="left">Tool</th>
+<th width="330" align="left">Why it is here</th>
+<th width="330" align="left">Its job in one word</th>
 </tr>
 <tr>
 <td>🐍 Python and pandas</td>
@@ -302,9 +302,9 @@ And this is my proof. It says "open" until I have really done it:
 
 <table>
 <tr>
-<th width="170" align="left">My part</th>
-<th width="300" align="left">What I will do</th>
-<th width="300" align="left">Status</th>
+<th width="180" align="left">My part</th>
+<th width="330" align="left">What I will do</th>
+<th width="330" align="left">Status</th>
 </tr>
 <tr>
 <td>✍️ My own code</td>
@@ -340,9 +340,9 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. We are both 
 
 <table>
 <tr>
-<th width="170" align="left">Job</th>
-<th width="300" align="left">What was done</th>
-<th width="300" align="left">Who</th>
+<th width="180" align="left">Job</th>
+<th width="330" align="left">What was done</th>
+<th width="330" align="left">Who</th>
 </tr>
 <tr>
 <td>🎯 Goal and rules</td>

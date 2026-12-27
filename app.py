@@ -54,7 +54,15 @@ def weekly_brief(path) -> None:
     names = [brief.week_name(day) for day in weeks]
     week = st.selectbox("Week", names, index=len(names) - 1)
     text = one_brief(path, week)
-    st.download_button("Download as Markdown", text, file_name=f"brief-{week}.md")
+    stuck = brief.stuck_cases(events(path), week)
+    left, right = st.columns(2)
+    left.download_button("Download the brief", text, file_name=f"brief-{week}.md", width="stretch")
+    right.download_button(
+        f"Download all {len(stuck)} stuck cases",
+        stuck.to_csv(index=False),
+        file_name=f"stuck-{week}.csv",
+        width="stretch",
+    )
     with st.container(border=True, key="card-brief"):
         st.markdown(text)
 

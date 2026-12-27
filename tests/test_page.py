@@ -46,3 +46,10 @@ def test_other_assumptions_give_another_cost():
     page.slider[0].set_value(0).run()
     total = next(tile for tile in page.metric if tile.label == "Total")
     assert total.value == "€202,907"
+
+
+def test_the_whole_stuck_list_can_be_downloaded():
+    page = open_page()
+    page.selectbox[0].set_value("2016-W19").run()
+    labels = [button.label for button in page.get("download_button")]
+    assert labels == ["Download the brief", "Download all 163 stuck cases"]

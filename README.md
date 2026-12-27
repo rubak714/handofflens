@@ -40,13 +40,38 @@ owns a case in the moment it changes hands?
 ## 📊 Results
 
 <!-- results:start -->
-| Question | Result |
-|---|---:|
-| Handoffs between teams | 18,856 in 24,644 cases |
-| Picked up within 4 working hours | 62% |
-| **Handoffs left alone for over a working week** | **5% of handoffs, 65% of all waiting** |
-| Sent straight back to the sender | 3,637 (19%) |
-| Assumed cost, not measured | €173k to €774k |
+<table>
+<tr>
+<th width="210" align="left">What I measured</th>
+<th width="400" align="left">What it means</th>
+<th width="220" align="left">Result</th>
+</tr>
+<tr>
+<td>🤝 Handoffs</td>
+<td>How often a case moved to another team, in 24,644 cases</td>
+<td><b>18,856</b></td>
+</tr>
+<tr>
+<td>⚡ Fast pickups</td>
+<td>Somebody looked at the case within 4 working hours</td>
+<td><b>62%</b> of handoffs</td>
+</tr>
+<tr>
+<td>🧊 Forgotten cases</td>
+<td>Nobody looked at the case for more than a working week</td>
+<td><b>5%</b> of handoffs</td>
+</tr>
+<tr>
+<td>⏳ Their waiting time</td>
+<td>How much of all the waiting comes from these forgotten cases</td>
+<td><b>65%</b> of all waiting</td>
+</tr>
+<tr>
+<td>↩️ Sent back</td>
+<td>The next team gave the case straight back</td>
+<td><b>19%</b> of handoffs</td>
+</tr>
+</table>
 <!-- results:end -->
 
 `python -m experiments.run` writes these numbers, nobody types them.

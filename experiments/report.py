@@ -19,3 +19,13 @@ def write_block(path: Path, name: str, content: str) -> None:
 def table(header: list[str], rows: list[list[str]]) -> str:
     lines = ["| " + " | ".join(header) + " |", "|---" + "|---:" * (len(header) - 1) + "|"]
     return "\n".join(lines + ["| " + " | ".join(row) + " |" for row in rows])
+
+
+def wide_table(header: list[str], rows: list[list[str]]) -> str:
+    """The README tables all have three columns of the same widths. Markdown cannot do that."""
+    lines = ["<table>", "<tr>"]
+    for name, width in zip(header, (210, 400, 220), strict=True):
+        lines.append(f'<th width="{width}" align="left">{name}</th>')
+    for row in rows:
+        lines += ["</tr>", "<tr>", *(f"<td>{cell}</td>" for cell in row)]
+    return "\n".join([*lines, "</tr>", "</table>"])

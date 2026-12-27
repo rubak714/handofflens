@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from experiments.report import table, write_block
+from experiments.report import table, wide_table, write_block
 from handofflens import analysis
 
 README = Path("README.md")
@@ -112,20 +112,35 @@ def results(steps) -> str:
     """The numbers in the README."""
     n = analysis.headline(steps)
     waits = analysis.by_wait(steps).set_index("wait").loc["over 1 week"]
-    low, high = (analysis.cost(steps, c)["total"] for c in (analysis.LOW, analysis.HIGH))
     sent_back = steps["sent_back"].sum()
     rows = [
-        ["Handoffs between teams", f"{n['handoffs']:,} in {steps['case'].nunique():,} cases"],
-        ["Picked up within 4 working hours", f"{n['on_time']:.0%}"],
         [
-            "**Handoffs left alone for over a working week**",
-            f"**{waits['share_of_handoffs']:.0%} of handoffs, "
-            f"{waits['share_of_waiting']:.0%} of all waiting**",
+            "🤝 Handoffs",
+            f"How often a case moved to another team, in {steps['case'].nunique():,} cases",
+            f"<b>{n['handoffs']:,}</b>",
         ],
-        ["Sent straight back to the sender", f"{sent_back:,} ({sent_back / n['handoffs']:.0%})"],
-        ["Assumed cost, not measured", f"€{low / 1000:,.0f}k to €{high / 1000:,.0f}k"],
+        [
+            "⚡ Fast pickups",
+            f"Somebody looked at the case within {analysis.TARGET_HOURS} working hours",
+            f"<b>{n['on_time']:.0%}</b> of handoffs",
+        ],
+        [
+            "🧊 Forgotten cases",
+            "Nobody looked at the case for more than a working week",
+            f"<b>{waits['share_of_handoffs']:.0%}</b> of handoffs",
+        ],
+        [
+            "⏳ Their waiting time",
+            "How much of all the waiting comes from these forgotten cases",
+            f"<b>{waits['share_of_waiting']:.0%}</b> of all waiting",
+        ],
+        [
+            "↩️ Sent back",
+            "The next team gave the case straight back",
+            f"<b>{sent_back / n['handoffs']:.0%}</b> of handoffs",
+        ],
     ]
-    return table(["Question", "Result"], rows)
+    return wide_table(["What I measured", "What it means", "Result"], rows)
 
 
 EXPERIMENTS = {

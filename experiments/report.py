@@ -24,7 +24,7 @@ def table(header: list[str], rows: list[list[str]]) -> str:
 def wide_table(header: list[str], rows: list[list[str]]) -> str:
     """The README tables all have three columns of the same widths. Markdown cannot do that."""
     lines = ["<table>", "<tr>"]
-    for name, width in zip(header, (210, 400, 220), strict=True):
+    for name, width in zip(header, (170, 300, 300), strict=True):
         lines.append(f'<th width="{width}" align="left">{name}</th>')
     for row in rows:
         lines += ["</tr>", "<tr>", *(f"<td>{cell}</td>" for cell in row)]

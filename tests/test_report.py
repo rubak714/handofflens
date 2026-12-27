@@ -25,4 +25,4 @@ def test_all_wide_tables_have_three_columns_of_the_same_width():
     tables = re.findall(r"<table>.*?</table>", text, flags=re.S)
     assert tables
     for found in tables:
-        assert re.findall(r'width="(\d+)"', found) == ["210", "400", "220"]
+        assert re.findall(r'width="(\d+)"', found) == ["170", "300", "300"]

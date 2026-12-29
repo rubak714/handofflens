@@ -221,6 +221,33 @@ says when to stop.
 
 More details: [all five tests](docs/05-evaluation.md) and the [full list of limits](docs/LIMITATIONS.md)
 
+### 📥 The weekly numbers for Excel
+
+Open **Weekly brief**, choose **2016-W19** and download the last five weeks as a CSV file. In Excel, format the columns
+`on_time` and `returned` as percentages. These are the last two weeks:
+
+<table>
+<tr>
+<th width="180" align="left">Week</th>
+<th width="330" align="left">Handoffs, and picked up within 4 working hours</th>
+<th width="330" align="left">Stuck cases at the end of the week</th>
+</tr>
+<tr>
+<td>2016-W18</td>
+<td>1,439, of them 66.2% on time</td>
+<td>139</td>
+</tr>
+<tr>
+<td>2016-W19</td>
+<td>1,120, of them 63.0% on time</td>
+<td>163</td>
+</tr>
+</table>
+
+**Fewer handoffs, but 24 more stuck cases. How?** Handoffs count only new transfers. Stuck cases also include older ones
+that got no update for 20 working hours. So first look at the oldest cases of each team, before you say that people
+are missing. And somebody may have worked on a case without writing it down.
+
 ## 🧰 Tools I used, and why
 
 I kept the list short. Every tool has a real job here:
@@ -360,6 +387,11 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. We are both 
 <td>🤖 Claude</td>
 </tr>
 <tr>
+<td>📥 Weekly numbers for Excel</td>
+<td>Added the CSV download and its tests</td>
+<td>🤖 Codex from OpenAI</td>
+</tr>
+<tr>
 <td>📝 Texts and pictures</td>
 <td>Wrote the first version of all pages, this one too</td>
 <td>🤖 Claude</td>
@@ -379,21 +411,3 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. We are both 
 for the hourly costs, and to the authors of these [coding rules](https://github.com/multica-ai/andrej-karpathy-skills).
 
 [MIT License](LICENSE)
-
-## Try the weekly KPI export
-
-Open **Weekly brief**, select **2016-W19** and download the five weeks of KPIs.
-Import the CSV into Excel and format `on_time` and `returned` as percentages.
-
-| Week | Handoffs | Picked up within 4 working hours | Stuck cases at week end |
-| --- | ---: | ---: | ---: |
-| 2016-W18 | 1,439 | 66.2% | 139 |
-| 2016-W19 | 1,120 | 63.0% | 163 |
-
-Why did the backlog grow by 24 while handoffs fell? Handoffs count new transfers.
-The backlog includes earlier cases still waiting for an update after 20 working hours.
-Check the oldest cases by team before drawing conclusions about staffing.
-An update may be missing even if someone worked on the case.
-
-These figures come from a Codex-assisted run on the bundled log. The export and
-its tests were added with Codex. Personal run evidence is tracked separately.

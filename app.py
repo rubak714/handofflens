@@ -33,7 +33,9 @@ def all_steps(path):
 
 @st.cache_data
 def one_brief(path, week):
-    return brief.write_brief(events(path), week)
+    log = events(path)
+    snapshots = brief.weekly_kpis(log, week)
+    return brief.render_brief(log, snapshots), snapshots
 
 
 def section(icon: str, color: str, title: str, note: str) -> None:
@@ -53,7 +55,7 @@ def weekly_brief(path) -> None:
         return
     names = [brief.week_name(day) for day in weeks]
     week = st.selectbox("Week", names, index=len(names) - 1)
-    text = one_brief(path, week)
+    text, snapshots = one_brief(path, week)
     stuck = brief.stuck_cases(events(path), week)
     left, right = st.columns(2)
     left.download_button("Download the brief", text, file_name=f"brief-{week}.md", width="stretch")
@@ -63,6 +65,13 @@ def weekly_brief(path) -> None:
         file_name=f"stuck-{week}.csv",
         width="stretch",
     )
+    st.download_button(
+        "Download five weeks of KPIs",
+        snapshots.to_csv(index=False),
+        file_name=f"kpis-{week}.csv",
+        mime="text/csv",
+    )
+    st.caption("In the CSV, on_time and returned are fractions. Format them as percentages.")
     with st.container(border=True, key="card-brief"):
         st.markdown(text)
 

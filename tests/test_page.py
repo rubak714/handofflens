@@ -52,4 +52,8 @@ def test_the_whole_stuck_list_can_be_downloaded():
     page = open_page()
     page.selectbox[0].set_value("2016-W19").run()
     labels = [button.label for button in page.get("download_button")]
-    assert labels == ["Download the brief", "Download all 163 stuck cases"]
+    assert labels == [
+        "Download the brief",
+        "Download all 163 stuck cases",
+        "Download five weeks of KPIs",
+    ]

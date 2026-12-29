@@ -379,3 +379,21 @@ I am Rubaiya. I have a Master's degree in IT and I live in Germany. We are both 
 for the hourly costs, and to the authors of these [coding rules](https://github.com/multica-ai/andrej-karpathy-skills).
 
 [MIT License](LICENSE)
+
+## Try the weekly KPI export
+
+Open **Weekly brief**, select **2016-W19** and download the five weeks of KPIs.
+Import the CSV into Excel and format `on_time` and `returned` as percentages.
+
+| Week | Handoffs | Picked up within 4 working hours | Stuck cases at week end |
+| --- | ---: | ---: | ---: |
+| 2016-W18 | 1,439 | 66.2% | 139 |
+| 2016-W19 | 1,120 | 63.0% | 163 |
+
+Why did the backlog grow by 24 while handoffs fell? Handoffs count new transfers.
+The backlog includes earlier cases still waiting for an update after 20 working hours.
+Check the oldest cases by team before drawing conclusions about staffing.
+An update may be missing even if someone worked on the case.
+
+These figures come from a Codex-assisted run on the bundled log. The export and
+its tests were added with Codex. Personal run evidence is tracked separately.
